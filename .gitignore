@@ -1,0 +1,8 @@
+# VM data / keys, never committed.
+*.qcow2
+*.fd
+*.iso
+id_*
+*.pub
+
+.DS_Store

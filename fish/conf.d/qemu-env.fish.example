@@ -1,0 +1,6 @@
+# Copy to ~/.config/fish/conf.d/qemu-env.fish and uncomment what you need.
+# These override the defaults qvm derives from `command -v qemu-system-aarch64`.
+
+# set -gx QEMU_BIN /opt/homebrew/bin/qemu-system-aarch64
+# set -gx QEMU_VM_DIR $HOME/qemu
+# set -gx QEMU_SHARE /opt/homebrew/share/qemu

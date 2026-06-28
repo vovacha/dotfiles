@@ -1,0 +1,17 @@
+# Copy to ~/.ssh/config and set User. ForwardAgent only on trusted hosts,
+# never Host *. IdentityFile must exist first: see yubikey.md.
+
+Host debian
+    HostName 127.0.0.1
+    Port 2222
+    User YOUR_USER
+    ForwardAgent yes
+    IdentityFile ~/.ssh/id_ed25519_sk_auth
+    IdentitiesOnly yes
+
+Host kali
+    HostName 127.0.0.1
+    Port 2223
+    User YOUR_USER
+    IdentityFile ~/.ssh/id_ed25519_sk_auth
+    IdentitiesOnly yes
