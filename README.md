@@ -1,9 +1,6 @@
 # Dotfiles
 
-macOS (Apple Silicon) setup: Fish shell, a QEMU/HVF VM launcher (`qvm`), and the
-YubiKey-backed SSH auth + Git signing those VMs forward through.
-
-## Install
+MacOS setup: Fish shell, a QEMU/HVF VM launcher (`qvm`), the YubiKey SSH auth, Git signing.
 
 ```fish
 git clone git@github.com:vovacha/dotfiles.git ~/src/dotfiles

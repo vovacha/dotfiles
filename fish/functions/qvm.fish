@@ -60,6 +60,7 @@ function qvm --description "Run an ARM64 Linux VM via QEMU/HVF"
     set -l qvm_gui 0
     set -l qvm_display "cocoa,show-cursor=on"
     set -l qvm_net_addr 0x1
+    set -l qvm_disk_addr 0x4
     set -l qvm_extra_args
 
     if test -f "$config"
@@ -118,7 +119,8 @@ function qvm --description "Run an ARM64 Linux VM via QEMU/HVF"
         -no-user-config \
         -drive "if=pflash,format=raw,readonly=on,file=$efi_code" \
         -drive "if=pflash,format=raw,file=$qvm_efi_vars" \
-        -drive "if=virtio,file=$qvm_disk,format=qcow2,cache=writeback,discard=unmap,detect-zeroes=unmap" \
+        -drive "if=none,id=disk0,file=$qvm_disk,format=qcow2,cache=writeback,discard=unmap,detect-zeroes=unmap" \
+        -device "virtio-blk-pci,drive=disk0,bootindex=2,addr=$qvm_disk_addr" \
         -netdev "user,id=net0,ipv6=off,hostfwd=$ssh_forward" \
         -device "virtio-net-pci,netdev=net0,addr=$qvm_net_addr" \
         -device virtio-rng-device

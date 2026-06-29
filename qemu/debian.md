@@ -8,9 +8,7 @@ Development VM. Living notes for this image — extend as packages and fixes pil
 ## Base setup
 
 ```bash
-sudo apt update
-sudo apt install -y openssh-server git
-sudo systemctl enable --now ssh
+# todo
 ```
 
 Git commit signing is part of the key setup — see [`../yubikey.md`](../yubikey.md).
@@ -24,7 +22,7 @@ _dev toolchain — to fill in (rust, …)_
 ### systemd ssh-generator VSOCK warning at boot
 
 systemd tries to bind an SSH listener over AF_VSOCK, which this QEMU setup
-doesn't expose, so it logs a harmless failure. Disable the auto-binding in
+doesn't expose, so it logs a failure. Disable the auto-binding in
 `/etc/default/grub`:
 
 ```
